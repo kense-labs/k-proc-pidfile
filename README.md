@@ -1,6 +1,6 @@
 # k-proc-pidfile
 
-K0133 · 进程标识文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0133 · 进程标识文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 独占进程标识文件锁，拒绝非法 PID 与活跃进程冲突，支持同 PID 幂等重入与死进程陈旧锁接管。
 
@@ -11,7 +11,7 @@ K0133 · 进程标识文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_pidfile;`：
 
 ```sh
-k add kense-labs/k-proc-pidfile --version "^0.1.0"
+k add kense-labs/k-proc-pidfile --version "^0.1.1"
 k lock
 k audit
 ```
