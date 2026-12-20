@@ -1,6 +1,6 @@
 package {
     name = "proc_pidfile"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0133 K 进程标识文件 (基础库 / 进程管理)"

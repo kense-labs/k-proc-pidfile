@@ -1,6 +1,6 @@
 namespace proc_pidfile;
 import std;
-import .internal.core;
+import .internal.proc_pidfile_core;
 
 struct PidFile {
     locked:      bool = false,
@@ -17,7 +17,7 @@ fn pidfile_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn claim_pid(pf: PidFile&, pid: i64) -> i64 {
-    if !core::valid_pid(pid) {
+    if !proc_pidfile_core::valid_pid(pid) {
         return 1;
     }
     if pf.locked && pf.owner_alive && pf.owner_pid != pid {

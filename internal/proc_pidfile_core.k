@@ -1,4 +1,4 @@
-namespace core;
+namespace proc_pidfile_core;
 import std;
 
 fn valid_pid(pid: i64) -> bool {
