@@ -9,14 +9,14 @@ struct PidFile {
     claims:      i64  = 0,
 }
 
-fn pidfile_diagnostic(rc: i64) -> const u8[:] {
+inline fn pidfile_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid pid"; }
     if rc == 2 { return "pidfile held by live process"; }
     return "not current pidfile owner";
 }
 
-fn claim_pid(pf: PidFile&, pid: i64) -> i64 {
+inline fn claim_pid(pf: PidFile&, pid: i64) -> i64 {
     if !proc_pidfile_core::valid_pid(pid) {
         return 1;
     }
@@ -30,11 +30,11 @@ fn claim_pid(pf: PidFile&, pid: i64) -> i64 {
     return 0;
 }
 
-fn mark_owner_dead(pf: PidFile&) {
+inline fn mark_owner_dead(pf: PidFile&) {
     pf.owner_alive = false;
 }
 
-fn release_pid(pf: PidFile&, pid: i64) -> i64 {
+inline fn release_pid(pf: PidFile&, pid: i64) -> i64 {
     if !pf.locked || pf.owner_pid != pid { return 3; }
     pf.locked = false;
     pf.owner_pid = 0;
