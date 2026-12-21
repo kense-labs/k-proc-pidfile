@@ -30,4 +30,13 @@ fn main() {
             k += 1;
         }
     }
+    var pf = proc_pidfile::PidFile { .. };
+    let rc1 = proc_pidfile::claim_pid(pf, 4242);
+    law(k, true, rc1 == 0 && proc_pidfile::is_locked(pf) && proc_pidfile::is_owner(pf, 4242), !proc_pidfile::is_stale(pf)); k += 1;
+    proc_pidfile::mark_owner_dead(pf);
+    law(k, true, proc_pidfile::is_stale(pf), proc_pidfile::is_owner(pf, 4242)); k += 1;
+    var buf: u8[>..] = [];
+    let rf = proc_pidfile::format_pid(4242, buf);
+    let parsed = proc_pidfile::parse_pid(buf[..]);
+    law(k, true, rf == 0 && parsed == 4242, proc_pidfile::parse_pid("0\n") == -1); k += 1;
 }

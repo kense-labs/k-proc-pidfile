@@ -3,8 +3,15 @@
 建议导入名为 `proc_pidfile`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-claim_pid(input, options) -> Result
-pidfile_diagnostic(error) -> Diagnostic
+is_locked(pf: PidFile&) -> bool
+is_stale(pf: PidFile&) -> bool
+is_owner(pf: PidFile&, pid: i64) -> bool
+parse_pid(text: const u8[:]) -> i64
+format_pid(pid: i64, out: u8[>..]&) -> i64
+claim_pid(pf: PidFile&, pid: i64) -> i64
+mark_owner_dead(pf: PidFile&)
+release_pid(pf: PidFile&, pid: i64) -> i64
+pidfile_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
