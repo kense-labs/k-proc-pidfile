@@ -4,5 +4,12 @@
   "mutant": [
     "if pf.locked && pf.owner_alive && pf.owner_pid != pid",
     "if pf.locked && pf.owner_pid != pid"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 18,
+    "prefix": 17,
+    "previousFull": 15,
+    "previousSource": "a44dae023cf797fd370b4b10da603c252f616ca5",
+    "preservedRowsSha256": "9d96c7ccb90c7d7293377b40007595f227d87b86427468c889c1fc6041a6bd67"
+  }
 }
