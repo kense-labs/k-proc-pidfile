@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a44dae023cf797fd370b4b10da603c252f616ca5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2204706a983225686957a440387309358080b20b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为独占进程标识文件锁，拒绝非法 PID 与活跃进程冲突，支持同 PID 幂等重入与死进程陈旧锁接管。
-- [独立判据及枚举](model.k) 生成 15 个观察值，期望为真的有 7 个，为假的有 8 个。
+- [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 10 个，为假的有 8 个。
 - 输入边界为锁状态(未锁/活跃锁/陈旧锁)搭配申请 PID -1..3，验证独占冲突拒绝、陈旧锁接管与持有者释放一致性。
-- 契约文件 SHA-256 为 `a149e5fb7486e6a07f29a39ba3f3f75c9655fe65c671d053815ae99958145eeb`。
+- 契约文件 SHA-256 为 `de5a527929fec982507c39cfe68d9a1bf2767b3791a8ed35a8e5912e45df2768`。
 
 ## 结果
 
 ```text
-states: 29 generated, 15 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=14 Evaluate=14
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
+states: 37 generated, 19 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=18 Evaluate=18
 VERDICT: PASS
 ```
 
